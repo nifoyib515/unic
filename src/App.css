@@ -110,18 +110,16 @@ input {
   flex-direction: column;
   border-radius: 20px;
   overflow: hidden;
-}
-
-.sidebar.liquid-glass {
-  background: rgba(255, 255, 255, 0.05);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .sidebar-header {
-  padding: 16px 14px 12px;
+  padding: 16px 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brand {
@@ -170,7 +168,7 @@ input {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 4px 2px;
+  margin: 0 10px 2px;
   padding: 8px 12px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);

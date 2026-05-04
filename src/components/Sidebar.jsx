@@ -12,7 +12,7 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
   )
 
   return (
-    <aside className="sidebar liquid-glass">
+    <aside className="sidebar">
       <motion.div
         className="sidebar-header"
         initial={{ opacity: 0, y: -10 }}
