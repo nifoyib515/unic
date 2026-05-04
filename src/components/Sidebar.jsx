@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Search, Plus } from 'lucide-react'
+import { motion, AnimatePresence } from 'motion/react'
+import { Search } from 'lucide-react'
 import ChatItem from './ChatItem.jsx'
 
 export default function Sidebar({ chats, selectedChat, onSelectChat }) {
@@ -12,7 +13,12 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-header">
+      <motion.div
+        className="sidebar-header"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      >
         <div className="brand">
           <svg width="26" height="26" viewBox="0 0 30 26" fill="none">
             <path d="M7.5 3C7.5 3 3 6.5 3 12C3 17.5 7.5 21 7.5 21C7.5 21 5.5 23 3 24.5C5.5 24.5 9 23.5 11 22C12.3 22.6 13.6 23 15 23C21.6 23 27 18.1 27 12C27 5.9 21.6 1 15 1C12.4 1 10 1.8 7.5 3Z" fill="#1185fe"/>
@@ -20,13 +26,22 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
           </svg>
           <span className="brand-name">Bluesky Messenger</span>
         </div>
-        <button className="new-chat-btn">
-          <Plus size={15} strokeWidth={2.8} />
+        <motion.button
+          className="new-chat-btn"
+          whileHover={{ scale: 1.02, opacity: 0.92 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+        >
           + New Chat
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
 
-      <div className="search-bar">
+      <motion.div
+        className="search-bar"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45, delay: 0.1 }}
+      >
         <Search size={14} className="search-icon" />
         <input
           type="text"
@@ -34,17 +49,26 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
-      </div>
+      </motion.div>
 
       <div className="chat-list">
-        {filtered.map(chat => (
-          <ChatItem
-            key={chat.id}
-            chat={chat}
-            isSelected={selectedChat.id === chat.id}
-            onClick={() => onSelectChat(chat)}
-          />
-        ))}
+        <AnimatePresence>
+          {filtered.map((chat, i) => (
+            <motion.div
+              key={chat.id}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.35, delay: i * 0.06, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <ChatItem
+                chat={chat}
+                isSelected={selectedChat.id === chat.id}
+                onClick={() => onSelectChat(chat)}
+              />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </aside>
   )
