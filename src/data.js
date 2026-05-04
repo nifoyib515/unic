@@ -76,6 +76,17 @@ export const chats = [
     online: false,
     avatarClass: 'avatar--light',
   },
+  {
+    id: 8,
+    name: 'user6@mail.ru',
+    handle: '@user6.bsky.social',
+    initials: 'U6',
+    time: '6:30 AM',
+    lastMessage: 'Got it, thanks!',
+    unread: 0,
+    online: false,
+    avatarClass: 'avatar--gray',
+  },
 ]
 
 export const messages = [

@@ -26,14 +26,9 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
           </svg>
           <span className="brand-name">Bluesky Messenger</span>
         </div>
-        <motion.button
-          className="new-chat-btn"
-          whileHover={{ scale: 1.02, opacity: 0.92 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.18, ease: 'easeOut' }}
-        >
+        <button className="new-chat-btn">
           + New Chat
-        </motion.button>
+        </button>
       </motion.div>
 
       <motion.div
