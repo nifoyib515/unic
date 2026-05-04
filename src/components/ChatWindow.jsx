@@ -11,7 +11,7 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
   }, [messages])
 
   return (
-    <main className="chat-window">
+    <main className="chat-window liquid-glass">
       <motion.div
         className="chat-header"
         key={chat.id + '-header'}
@@ -31,26 +31,21 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
           </motion.div>
           <div className="chat-header-info">
             <span className="chat-header-name">{chat.name}</span>
-            {chat.online && <span className="online-status">online</span>}
+            {chat.online && (
+              <span className="online-status">
+                <span className="online-dot" />
+                online
+              </span>
+            )}
           </div>
         </div>
         <div className="chat-header-actions">
-          <motion.button
-            className="icon-btn"
-            whileHover={{ scale: 1.1, backgroundColor: '#f0f0f0' }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ duration: 0.16 }}
-          >
-            <MoreHorizontal size={19} color="#aaaaaa" />
-          </motion.button>
-          <motion.button
-            className="icon-btn"
-            whileHover={{ scale: 1.1, backgroundColor: '#f0f0f0' }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ duration: 0.16 }}
-          >
-            <Phone size={19} color="#aaaaaa" />
-          </motion.button>
+          <button className="icon-btn">
+            <MoreHorizontal size={18} color="rgba(255,255,255,0.45)" />
+          </button>
+          <button className="icon-btn">
+            <Phone size={18} color="rgba(255,255,255,0.45)" />
+          </button>
         </div>
       </motion.div>
 
@@ -71,11 +66,11 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
       >
         <motion.button
           className="icon-btn input-icon-btn"
-          whileHover={{ scale: 1.12 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.15 }}
         >
-          <Paperclip size={19} color="#bbbbbb" />
+          <Paperclip size={18} color="rgba(255,255,255,0.35)" />
         </motion.button>
 
         <div className="input-wrapper">
@@ -90,19 +85,19 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
 
         <motion.button
           className="icon-btn input-icon-btn"
-          whileHover={{ scale: 1.12 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.15 }}
         >
-          <Smile size={19} color="#bbbbbb" />
+          <Smile size={18} color="rgba(255,255,255,0.35)" />
         </motion.button>
         <motion.button
           className="icon-btn input-icon-btn"
-          whileHover={{ scale: 1.12 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.15 }}
         >
-          <RotateCcw size={17} color="#bbbbbb" />
+          <RotateCcw size={16} color="rgba(255,255,255,0.35)" />
         </motion.button>
         <motion.button
           className="send-btn"
@@ -111,7 +106,7 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
           whileTap={{ scale: 0.88 }}
           transition={{ type: 'spring', stiffness: 320, damping: 18 }}
         >
-          <Send size={17} color="white" />
+          <Send size={16} color="white" />
         </motion.button>
       </motion.div>
     </main>
