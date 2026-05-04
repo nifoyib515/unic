@@ -54,6 +54,28 @@ export const chats = [
     online: false,
     avatarClass: 'avatar--light',
   },
+  {
+    id: 6,
+    name: 'user4@mail.ru',
+    handle: '@user4.bsky.social',
+    initials: 'U4',
+    time: '7:10 AM',
+    lastMessage: 'Sounds good!',
+    unread: 0,
+    online: false,
+    avatarClass: 'avatar--gray',
+  },
+  {
+    id: 7,
+    name: 'user5@mail.ru',
+    handle: '@user5.bsky.social',
+    initials: 'U5',
+    time: '6:55 AM',
+    lastMessage: 'See you there.',
+    unread: 0,
+    online: false,
+    avatarClass: 'avatar--light',
+  },
 ]
 
 export const messages = [
@@ -108,5 +130,19 @@ export const messages = [
     text: 'Sure thing.',
     sender: 'them',
     time: '7:45 AM',
+  },
+  {
+    id: 8,
+    chatId: 6,
+    text: 'Sounds good!',
+    sender: 'them',
+    time: '7:10 AM',
+  },
+  {
+    id: 9,
+    chatId: 7,
+    text: 'See you there.',
+    sender: 'them',
+    time: '6:55 AM',
   },
 ]

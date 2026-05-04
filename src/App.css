@@ -30,23 +30,27 @@
 }
 
 .sidebar-header {
-  padding: 22px 16px 14px;
+  padding: 14px 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 13px;
+  min-height: 70px;
+  justify-content: center;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
+  min-height: 42px;
 }
 
 .brand-name {
-  font-size: 16.5px;
+  font-size: 19px;
   font-weight: 800;
   color: #0f0f0f;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.4px;
 }
 
 .new-chat-btn {
