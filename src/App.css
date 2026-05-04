@@ -145,7 +145,7 @@ input {
   gap: 6px;
   width: 100%;
   padding: 10px 0;
-  background: rgba(17, 133, 254, 0.8);
+  background: rgba(249, 115, 22, 0.85);
   color: #ffffff;
   border-radius: 10px;
   font-size: 13px;
@@ -159,7 +159,7 @@ input {
 }
 
 .new-chat-btn:hover {
-  background: rgba(17, 133, 254, 0.95);
+  background: rgba(249, 115, 22, 1);
 }
 
 /* ─── SEARCH ──────────────────────────────────── */
@@ -275,8 +275,8 @@ input {
 }
 
 .chat-item--selected {
-  background: rgba(17, 133, 254, 0.18);
-  border-color: rgba(17, 133, 254, 0.4);
+  background: rgba(249, 115, 22, 0.18);
+  border-color: rgba(249, 115, 22, 0.4);
 }
 
 .chat-item-body {
@@ -343,7 +343,7 @@ input {
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  background: #1185fe;
+  background: #f97316;
   color: #ffffff;
   border-radius: 9px;
   font-size: 10px;
@@ -368,7 +368,7 @@ input {
   font-family: 'Manrope', sans-serif;
 }
 
-.avatar--blue  { background: #1185fe; }
+.avatar--blue  { background: #f97316; }
 .avatar--gray  { background: rgba(154, 160, 170, 0.85); }
 .avatar--light { background: rgba(184, 190, 200, 0.7); }
 
@@ -521,11 +521,11 @@ input {
 }
 
 .bubble--me {
-  background: rgba(17, 133, 254, 0.82);
+  background: rgba(249, 115, 22, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-right-radius: 5px;
-  border: 1px solid rgba(17, 133, 254, 0.5);
+  border: 1px solid rgba(249, 115, 22, 0.5);
 }
 
 .bubble-text {
@@ -622,7 +622,7 @@ input {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(17, 133, 254, 0.85);
+  background: rgba(249, 115, 22, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -633,5 +633,5 @@ input {
 }
 
 .send-btn:hover {
-  background: #1185fe;
+  background: #f97316;
 }
