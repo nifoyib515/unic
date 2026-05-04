@@ -7,9 +7,9 @@ export default function Message({ message, chat }) {
   return (
     <motion.div
       className={`message-row ${isMe ? 'message-row--me' : 'message-row--them'}`}
-      initial={{ opacity: 0, y: 14, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 5 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
     >
       {!isMe && (
         <div className={`avatar avatar--sm ${chat.avatarClass}`}>
