@@ -14,28 +14,20 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="brand">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <path
-              d="M14 4C9.58 4 6 7.58 6 12C6 14.84 7.42 17.35 9.6 18.86C9.6 18.86 8 20 6 22C8.5 22 11.2 20.8 12.5 19.8C12.98 19.9 13.49 20 14 20C18.42 20 22 16.42 22 12C22 7.58 18.42 4 14 4Z"
-              fill="#1a8cff"
-            />
-            <path
-              d="M10 11.5C10 11.5 12 14 14 12.5C16 11 18 13.5 18 13.5"
-              stroke="white"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
+          <svg width="26" height="26" viewBox="0 0 30 26" fill="none">
+            <path d="M7.5 3C7.5 3 3 6.5 3 12C3 17.5 7.5 21 7.5 21C7.5 21 5.5 23 3 24.5C5.5 24.5 9 23.5 11 22C12.3 22.6 13.6 23 15 23C21.6 23 27 18.1 27 12C27 5.9 21.6 1 15 1C12.4 1 10 1.8 7.5 3Z" fill="#1185fe"/>
+            <path d="M10 11C10 11 12.5 14 15 12C17.5 10 20 13 20 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span className="brand-name">Bluesky Messenger</span>
         </div>
         <button className="new-chat-btn">
-          <Plus size={16} strokeWidth={2.5} />
-          New Chat
+          <Plus size={15} strokeWidth={2.8} />
+          + New Chat
         </button>
       </div>
 
       <div className="search-bar">
-        <Search size={15} className="search-icon" />
+        <Search size={14} className="search-icon" />
         <input
           type="text"
           placeholder="Search Users/Chats"

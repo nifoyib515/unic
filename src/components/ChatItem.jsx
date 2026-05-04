@@ -4,7 +4,7 @@ export default function ChatItem({ chat, isSelected, onClick }) {
       className={`chat-item ${isSelected ? 'chat-item--selected' : ''}`}
       onClick={onClick}
     >
-      <div className="avatar" style={{ background: chat.color }}>
+      <div className={`avatar ${chat.avatarClass}`}>
         {chat.initials}
       </div>
       <div className="chat-item-body">

@@ -13,7 +13,7 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
     <main className="chat-window">
       <div className="chat-header">
         <div className="chat-header-left">
-          <div className="avatar avatar--lg" style={{ background: chat.color }}>
+          <div className={`avatar avatar--lg ${chat.avatarClass}`}>
             {chat.initials}
           </div>
           <div className="chat-header-info">
@@ -23,10 +23,10 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
         </div>
         <div className="chat-header-actions">
           <button className="icon-btn">
-            <MoreHorizontal size={20} color="#6b7280" />
+            <MoreHorizontal size={19} color="#aaaaaa" />
           </button>
           <button className="icon-btn">
-            <Phone size={20} color="#6b7280" />
+            <Phone size={19} color="#aaaaaa" />
           </button>
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
 
       <div className="message-input-bar">
         <button className="icon-btn input-icon-btn">
-          <Paperclip size={20} color="#9ca3af" />
+          <Paperclip size={19} color="#bbbbbb" />
         </button>
         <div className="input-wrapper">
           <input
@@ -52,13 +52,13 @@ export default function ChatWindow({ chat, messages, inputValue, onInputChange, 
           />
         </div>
         <button className="icon-btn input-icon-btn">
-          <Smile size={20} color="#9ca3af" />
+          <Smile size={19} color="#bbbbbb" />
         </button>
         <button className="icon-btn input-icon-btn">
-          <RotateCcw size={18} color="#9ca3af" />
+          <RotateCcw size={17} color="#bbbbbb" />
         </button>
         <button className="send-btn" onClick={onSend}>
-          <Send size={18} color="white" />
+          <Send size={17} color="white" />
         </button>
       </div>
     </main>

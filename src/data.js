@@ -8,7 +8,7 @@ export const chats = [
     lastMessage: 'Okay, perfect! Talk soon.',
     unread: 3,
     online: true,
-    color: '#1a8cff',
+    avatarClass: 'avatar--blue',
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const chats = [
     lastMessage: 'The goat would win...',
     unread: 0,
     online: false,
-    color: '#555e6e',
+    avatarClass: 'avatar--gray',
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const chats = [
     lastMessage: 'Got the documents.',
     unread: 0,
     online: false,
-    color: '#555e6e',
+    avatarClass: 'avatar--gray',
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const chats = [
     lastMessage: 'Meeting at 2?',
     unread: 0,
     online: false,
-    color: '#555e6e',
+    avatarClass: 'avatar--gray',
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ export const chats = [
     lastMessage: 'Sure thing.',
     unread: 0,
     online: false,
-    color: '#888fa0',
+    avatarClass: 'avatar--light',
   },
 ]
 

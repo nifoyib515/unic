@@ -1,4 +1,4 @@
-import { Check, CheckCheck } from 'lucide-react'
+import { CheckCheck } from 'lucide-react'
 
 export default function Message({ message, chat }) {
   const isMe = message.sender === 'me'
@@ -6,7 +6,7 @@ export default function Message({ message, chat }) {
   return (
     <div className={`message-row ${isMe ? 'message-row--me' : 'message-row--them'}`}>
       {!isMe && (
-        <div className="avatar avatar--sm" style={{ background: chat.color }}>
+        <div className={`avatar avatar--sm ${chat.avatarClass}`}>
           {chat.initials}
         </div>
       )}
@@ -21,7 +21,7 @@ export default function Message({ message, chat }) {
             <span className="bubble-time">{message.time}</span>
             {isMe && (
               <span className="bubble-check">
-                <CheckCheck size={14} />
+                <CheckCheck size={13} />
               </span>
             )}
           </div>
