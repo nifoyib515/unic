@@ -232,25 +232,8 @@ input {
 }
 
 .chat-list::-webkit-scrollbar {
-  width: 3px;
-}
-
-.chat-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.chat-list::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 4px;
-  transition: background 0.3s;
-}
-
-.chat-list:hover::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.chat-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
+  width: 0;
+  display: none;
 }
 
 /* ─── CHAT ITEM ───────────────────────────────── */
