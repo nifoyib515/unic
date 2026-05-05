@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { Search } from 'lucide-react'
+import { Search, LogOut } from 'lucide-react'
 import ChatItem from './ChatItem.jsx'
 
-export default function Sidebar({ chats, selectedChat, onSelectChat }) {
+export default function Sidebar({ chats, selectedChat, onSelectChat, user, onLogout }) {
   const [search, setSearch] = useState('')
 
   const filtered = chats.filter(c =>
@@ -25,6 +25,11 @@ export default function Sidebar({ chats, selectedChat, onSelectChat }) {
             <path d="M10 11C10 11 12.5 14 15 12C17.5 10 20 13 20 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span className="brand-name">Bluesky Messenger</span>
+          {onLogout && (
+            <button className="logout-btn" onClick={onLogout} title="Выйти">
+              <LogOut size={14} color="rgba(255,255,255,0.35)" />
+            </button>
+          )}
         </div>
         <button className="new-chat-btn">
           + New Chat

@@ -2,15 +2,18 @@ import { useState, useRef, useEffect } from 'react'
 import './App.css'
 import Sidebar from './components/Sidebar.jsx'
 import ChatWindow from './components/ChatWindow.jsx'
+import LoginPage from './components/LoginPage.jsx'
 import { chats, messages } from './data.js'
 
 export default function App() {
+  const [user, setUser] = useState(() => localStorage.getItem('username') || null)
   const [selectedChat, setSelectedChat] = useState(chats[0])
   const [chatMessages, setChatMessages] = useState(messages)
   const [inputValue, setInputValue] = useState('')
   const videoRef = useRef(null)
 
   useEffect(() => {
+    if (!user) return
     const vid = videoRef.current
     if (!vid) return
 
@@ -28,7 +31,7 @@ export default function App() {
 
     const handleTimeUpdate = () => {
       const remaining = vid.duration - vid.currentTime
-      if (remaining <= 0.55 && vid.style.opacity > 0) {
+      if (remaining <= 0.55 && parseFloat(vid.style.opacity) > 0) {
         const from = parseFloat(vid.style.opacity)
         let start = null
         const step = (ts) => {
@@ -66,7 +69,25 @@ export default function App() {
       vid.removeEventListener('timeupdate', handleTimeUpdate)
       vid.removeEventListener('ended', handleEnded)
     }
-  }, [])
+  }, [user])
+
+  const handleLogin = (username) => {
+    setUser(username)
+  }
+
+  const handleLogout = async () => {
+    const token = localStorage.getItem('token')
+    if (token) {
+      await fetch('/api/logout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      }).catch(() => {})
+    }
+    localStorage.removeItem('token')
+    localStorage.removeItem('username')
+    setUser(null)
+  }
 
   const handleSend = () => {
     if (!inputValue.trim()) return
@@ -89,6 +110,10 @@ export default function App() {
     }
   }
 
+  if (!user) {
+    return <LoginPage onLogin={handleLogin} />
+  }
+
   const currentMessages = chatMessages.filter(m => m.chatId === selectedChat.id)
 
   return (
@@ -109,6 +134,8 @@ export default function App() {
           chats={chats}
           selectedChat={selectedChat}
           onSelectChat={setSelectedChat}
+          user={user}
+          onLogout={handleLogout}
         />
         <ChatWindow
           chat={selectedChat}
