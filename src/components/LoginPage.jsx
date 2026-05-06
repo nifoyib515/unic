@@ -107,8 +107,6 @@ export default function LoginPage({ onLogin }) {
           <span className="login-brand-name">Bluesky Messenger</span>
         </div>
 
-        <p className="login-subtitle">Войди в аккаунт</p>
-
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-field">
             <label className="login-label">Логин</label>
