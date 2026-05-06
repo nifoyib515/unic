@@ -1,13 +1,35 @@
-import os, secrets
+import os, secrets, asyncio
 import bcrypt
 import psycopg2
 from psycopg2.extras import RealDictCursor
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
 
-app = FastAPI()
+CLEANUP_INTERVAL = 3600  # каждый час
+
+async def cleanup_loop():
+    while True:
+        await asyncio.sleep(CLEANUP_INTERVAL)
+        try:
+            with db() as conn, conn.cursor() as cur:
+                cur.execute("DELETE FROM sessions WHERE expires_at <= now()")
+                deleted = cur.rowcount
+                conn.commit()
+            if deleted:
+                print(f"[cleanup] удалено {deleted} просроченных сессий")
+        except Exception as e:
+            print(f"[cleanup] ошибка: {e}")
+
+@asynccontextmanager
+async def lifespan(app):
+    task = asyncio.create_task(cleanup_loop())
+    yield
+    task.cancel()
+
+app = FastAPI(lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 bearer = HTTPBearer(auto_error=False)
 
