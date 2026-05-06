@@ -6,11 +6,25 @@ import LoginPage from './components/LoginPage.jsx'
 import { chats, messages } from './data.js'
 
 export default function App() {
-  const [user, setUser] = useState(() => localStorage.getItem('username') || null)
+  const [user, setUser] = useState(null)
+  const [checking, setChecking] = useState(true)
   const [selectedChat, setSelectedChat] = useState(chats[0])
   const [chatMessages, setChatMessages] = useState(messages)
   const [inputValue, setInputValue] = useState('')
   const videoRef = useRef(null)
+
+  useEffect(() => {
+    const token = localStorage.getItem('token')
+    if (!token) { setChecking(false); return }
+    fetch('/api/me', { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data?.username) setUser(data.username)
+        else { localStorage.removeItem('token'); localStorage.removeItem('username') }
+      })
+      .catch(() => {})
+      .finally(() => setChecking(false))
+  }, [])
 
   useEffect(() => {
     if (!user) return
@@ -108,6 +122,8 @@ export default function App() {
       handleSend()
     }
   }
+
+  if (checking) return <div style={{ background: '#000', minHeight: '100vh' }} />
 
   if (!user) {
     return <LoginPage onLogin={handleLogin} />

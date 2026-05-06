@@ -24,10 +24,13 @@ def get_user(creds: HTTPAuthorizationCredentials = Depends(bearer)):
     if not creds:
         raise HTTPException(401, "Не авторизован")
     with db() as conn, conn.cursor() as cur:
-        cur.execute("SELECT user_id FROM sessions WHERE token=%s", (creds.credentials,))
+        cur.execute(
+            "SELECT user_id FROM sessions WHERE token=%s AND expires_at > now()",
+            (creds.credentials,)
+        )
         row = cur.fetchone()
     if not row:
-        raise HTTPException(401, "Недействительный токен")
+        raise HTTPException(401, "Сессия истекла")
     return row["user_id"]
 
 
@@ -46,7 +49,10 @@ def register(b: AuthBody):
             )
             user = cur.fetchone()
             token = secrets.token_hex(32)
-            cur.execute("INSERT INTO sessions (token, user_id) VALUES (%s, %s)", (token, user["id"]))
+            cur.execute(
+                "INSERT INTO sessions (token, user_id, expires_at) VALUES (%s, %s, now() + INTERVAL '7 days')",
+                (token, user["id"])
+            )
             conn.commit()
         return {"token": token, "username": user["username"]}
     except psycopg2.errors.UniqueViolation:
@@ -62,7 +68,10 @@ def login(b: AuthBody):
         raise HTTPException(401, "Неверный логин или пароль")
     token = secrets.token_hex(32)
     with db() as conn, conn.cursor() as cur:
-        cur.execute("INSERT INTO sessions (token, user_id) VALUES (%s, %s)", (token, user["id"]))
+        cur.execute(
+            "INSERT INTO sessions (token, user_id, expires_at) VALUES (%s, %s, now() + INTERVAL '7 days')",
+            (token, user["id"])
+        )
         conn.commit()
     return {"token": token, "username": user["username"]}
 
