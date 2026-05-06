@@ -80,8 +80,7 @@ export default function App() {
     if (token) {
       await fetch('/api/logout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
+        headers: { Authorization: `Bearer ${token}` },
       }).catch(() => {})
     }
     localStorage.removeItem('token')

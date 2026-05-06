@@ -1,59 +1,83 @@
-from fastapi import FastAPI, HTTPException
+import os, secrets
+import bcrypt
+import psycopg2
+from psycopg2.extras import RealDictCursor
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
-import secrets
 
 app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+bearer = HTTPBearer(auto_error=False)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+def db():
+    return psycopg2.connect(os.environ["DATABASE_URL"], cursor_factory=RealDictCursor)
 
-USERS = {
-    "admin": "admin123",
-    "demo": "demo123",
-    "user": "user123",
-}
+def hash_pw(pw: str) -> str:
+    return bcrypt.hashpw(pw.encode(), bcrypt.gensalt()).decode()
 
-active_tokens: dict[str, str] = {}
+def check_pw(pw: str, hashed: str) -> bool:
+    return bcrypt.checkpw(pw.encode(), hashed.encode())
+
+def get_user(creds: HTTPAuthorizationCredentials = Depends(bearer)):
+    if not creds:
+        raise HTTPException(401, "Не авторизован")
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT user_id FROM sessions WHERE token=%s", (creds.credentials,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(401, "Недействительный токен")
+    return row["user_id"]
 
 
-class LoginRequest(BaseModel):
+class AuthBody(BaseModel):
     username: str
     password: str
 
 
-class LogoutRequest(BaseModel):
-    token: str
+@app.post("/api/register")
+def register(b: AuthBody):
+    try:
+        with db() as conn, conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO users (username, password_hash) VALUES (%s, %s) RETURNING id, username",
+                (b.username.strip(), hash_pw(b.password))
+            )
+            user = cur.fetchone()
+            token = secrets.token_hex(32)
+            cur.execute("INSERT INTO sessions (token, user_id) VALUES (%s, %s)", (token, user["id"]))
+            conn.commit()
+        return {"token": token, "username": user["username"]}
+    except psycopg2.errors.UniqueViolation:
+        raise HTTPException(400, "Логин занят")
 
 
 @app.post("/api/login")
-def login(body: LoginRequest):
-    stored = USERS.get(body.username)
-    if not stored or stored != body.password:
-        raise HTTPException(status_code=401, detail="Неверный логин или пароль")
+def login(b: AuthBody):
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT id, username, password_hash FROM users WHERE username=%s", (b.username.strip(),))
+        user = cur.fetchone()
+    if not user or not check_pw(b.password, user["password_hash"]):
+        raise HTTPException(401, "Неверный логин или пароль")
     token = secrets.token_hex(32)
-    active_tokens[token] = body.username
-    return {"token": token, "username": body.username}
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("INSERT INTO sessions (token, user_id) VALUES (%s, %s)", (token, user["id"]))
+        conn.commit()
+    return {"token": token, "username": user["username"]}
 
 
 @app.post("/api/logout")
-def logout(body: LogoutRequest):
-    active_tokens.pop(body.token, None)
+def logout(creds: HTTPAuthorizationCredentials = Depends(bearer)):
+    if creds:
+        with db() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM sessions WHERE token=%s", (creds.credentials,))
+            conn.commit()
     return {"ok": True}
 
 
 @app.get("/api/me")
-def me(token: str = ""):
-    username = active_tokens.get(token)
-    if not username:
-        raise HTTPException(status_code=401, detail="Не авторизован")
-    return {"username": username}
-
-
-@app.get("/api/health")
-def health():
-    return {"ok": True}
+def me(user_id: int = Depends(get_user)):
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT username FROM users WHERE id=%s", (user_id,))
+        return cur.fetchone()
