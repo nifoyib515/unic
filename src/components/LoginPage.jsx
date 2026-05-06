@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
-import { motion } from 'motion/react'
-import { Eye, EyeOff, LogIn } from 'lucide-react'
+import { motion, AnimatePresence } from 'motion/react'
+import { Eye, EyeOff, LogIn, UserPlus } from 'lucide-react'
 
 export default function LoginPage({ onLogin }) {
+  const [mode, setMode] = useState('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -13,7 +15,6 @@ export default function LoginPage({ onLogin }) {
   useEffect(() => {
     const vid = videoRef.current
     if (!vid) return
-
     const fadeIn = () => {
       vid.play()
       let start = null
@@ -25,7 +26,6 @@ export default function LoginPage({ onLogin }) {
       }
       requestAnimationFrame(step)
     }
-
     const handleEnded = () => {
       vid.style.opacity = 0
       setTimeout(() => {
@@ -41,7 +41,6 @@ export default function LoginPage({ onLogin }) {
         requestAnimationFrame(step)
       }, 100)
     }
-
     vid.addEventListener('canplay', fadeIn, { once: true })
     vid.addEventListener('ended', handleEnded)
     return () => {
@@ -50,23 +49,31 @@ export default function LoginPage({ onLogin }) {
     }
   }, [])
 
+  const switchMode = (m) => {
+    setMode(m)
+    setError('')
+    setPassword('')
+    setConfirmPassword('')
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!username.trim() || !password.trim()) {
-      setError('Заполни все поля')
-      return
+    if (!username.trim() || !password.trim()) return setError('Заполни все поля')
+    if (mode === 'register') {
+      if (password.length < 6) return setError('Пароль минимум 6 символов')
+      if (password !== confirmPassword) return setError('Пароли не совпадают')
     }
     setLoading(true)
     setError('')
     try {
-      const res = await fetch('/api/login', {
+      const res = await fetch(`/api/${mode === 'register' ? 'register' : 'login'}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username.trim(), password }),
       })
       const data = await res.json()
       if (!res.ok) {
-        setError(data.detail || 'Ошибка входа')
+        setError(data.detail || 'Ошибка')
       } else {
         localStorage.setItem('token', data.token)
         localStorage.setItem('username', data.username)
@@ -107,73 +114,118 @@ export default function LoginPage({ onLogin }) {
           <span className="login-brand-name">Bluesky Messenger</span>
         </div>
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          <div className="login-field">
-            <label className="login-label">Логин</label>
-            <input
-              className="login-input"
-              type="text"
-              placeholder="username"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              autoComplete="username"
-            />
-          </div>
+        <div className="login-tabs">
+          <button
+            className={`login-tab ${mode === 'login' ? 'login-tab--active' : ''}`}
+            onClick={() => switchMode('login')}
+            type="button"
+          >
+            Вход
+          </button>
+          <button
+            className={`login-tab ${mode === 'register' ? 'login-tab--active' : ''}`}
+            onClick={() => switchMode('register')}
+            type="button"
+          >
+            Регистрация
+          </button>
+        </div>
 
-          <div className="login-field">
-            <label className="login-label">Пароль</label>
-            <div className="login-pass-wrap">
+        <AnimatePresence mode="wait">
+          <motion.form
+            key={mode}
+            className="login-form"
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, x: mode === 'register' ? 16 : -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: mode === 'register' ? -16 : 16 }}
+            transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <div className="login-field">
+              <label className="login-label">Логин</label>
               <input
                 className="login-input"
-                type={showPass ? 'text' : 'password'}
-                placeholder="••••••••"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                autoComplete="current-password"
+                type="text"
+                placeholder="username"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                autoComplete="username"
               />
-              <button
-                type="button"
-                className="login-eye"
-                onClick={() => setShowPass(v => !v)}
-                tabIndex={-1}
-              >
-                {showPass
-                  ? <EyeOff size={15} color="rgba(255,255,255,0.4)" />
-                  : <Eye size={15} color="rgba(255,255,255,0.4)" />
-                }
-              </button>
             </div>
-          </div>
 
-          {error && (
-            <motion.p
-              className="login-error"
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
+            <div className="login-field">
+              <label className="login-label">Пароль</label>
+              <div className="login-pass-wrap">
+                <input
+                  className="login-input"
+                  type={showPass ? 'text' : 'password'}
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                />
+                <button
+                  type="button"
+                  className="login-eye"
+                  onClick={() => setShowPass(v => !v)}
+                  tabIndex={-1}
+                >
+                  {showPass
+                    ? <EyeOff size={15} color="rgba(255,255,255,0.4)" />
+                    : <Eye size={15} color="rgba(255,255,255,0.4)" />
+                  }
+                </button>
+              </div>
+            </div>
+
+            {mode === 'register' && (
+              <div className="login-field">
+                <label className="login-label">Повтори пароль</label>
+                <input
+                  className="login-input"
+                  type={showPass ? 'text' : 'password'}
+                  placeholder="••••••••"
+                  value={confirmPassword}
+                  onChange={e => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                />
+              </div>
+            )}
+
+            {error && (
+              <motion.p
+                className="login-error"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {error}
+              </motion.p>
+            )}
+
+            <motion.button
+              className="login-btn"
+              type="submit"
+              disabled={loading}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.15 }}
             >
-              {error}
-            </motion.p>
-          )}
+              {loading
+                ? <span className="login-spinner" />
+                : mode === 'register'
+                  ? <><UserPlus size={15} /> Создать аккаунт</>
+                  : <><LogIn size={15} /> Войти</>
+              }
+            </motion.button>
+          </motion.form>
+        </AnimatePresence>
 
-          <motion.button
-            className="login-btn"
-            type="submit"
-            disabled={loading}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.15 }}
-          >
-            {loading
-              ? <span className="login-spinner" />
-              : <><LogIn size={15} /> Войти</>
-            }
-          </motion.button>
-        </form>
-
-        <p className="login-hint">
-          Демо: <span>admin / admin123</span>
-        </p>
+        {mode === 'login' && (
+          <p className="login-hint">
+            Демо: <span>admin / admin123</span>
+          </p>
+        )}
       </motion.div>
     </div>
   )

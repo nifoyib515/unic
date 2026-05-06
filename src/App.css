@@ -205,6 +205,37 @@
   font-weight: 600;
 }
 
+.login-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.login-tab {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Manrope', sans-serif;
+  color: rgba(255, 255, 255, 0.35);
+  transition: all 0.18s;
+  background: transparent;
+}
+
+.login-tab:hover {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.login-tab--active {
+  background: rgba(17, 133, 254, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(17, 133, 254, 0.3);
+}
+
 /* ─── ROOT ────────────────────────────────────── */
 
 * {
